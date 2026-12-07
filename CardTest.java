@@ -33,6 +33,7 @@ public class CardTest{
 */
 		String searchName = "ledger shredder";
 		String query = "https://api.scryfall.com/cards/named?fuzzy=" + searchName + "&format=json";
+		query = query.replace(' ', '+');
 		String result = readStringFromURL(query);
 		System.out.println(result);
 
@@ -73,6 +74,7 @@ public class CardTest{
     } catch (IOException e){
       // warn on exception
       System.out.println("something went wrong");
+      System.out.println(e.getMessage());
     } // end try
     return result;
   } // end readString
