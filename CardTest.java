@@ -42,18 +42,11 @@ public class CardTest{
 		System.out.println(card);
 	} // end constructor
 
-
-//	public String makeURL(String card){
-//	
-//	}
-
   public String readStringFromURL(String query){
     // adapted from https://alvinalexander.com/blog/post/java/how-open-read-url-java-url-class-example-code/
 
-    // start with a blank String we will build up line by line
     String result = "";
 
-    // networking is dangerous... An IOException handler is necessary
     try {
       // create a url object based on the query
       URL url = new URL(query);
@@ -84,14 +77,12 @@ public class CardTest{
 
     Gson gson = builder.create();
 
-    // you will need to build a custom class in the
-    // 'shape' of the data
     card = gson.fromJson(jsonString, Card.class);
   } // end parseJson
 
 } // end CardTest def
 
-class Card { // 111 data fields per card...
+class Card { // over 115 data members per card...
 	String object;
 	String id;
 	String oracle_id;
@@ -100,7 +91,7 @@ class Card { // 111 data fields per card...
 	int mtgo_id;
 	int tcgplayer_id;
 	int cardmarket_id;
-	String name; // to be displayed
+	String name; // displayed to user
 	String lang;
 	String released_at;
 	String uri;
@@ -110,15 +101,15 @@ class Card { // 111 data fields per card...
 	String image_status;
 	String image_updated_at;
 	ImageURIs image_uris; // demands its own class
-	String mana_cost; // to be displayed
+	String mana_cost; // displayed to user
 	float cmc; // to be stored, not always displayed
-	String type_line; // to be displayed
-	String oracle_text; // to be displayed
-	String power; // power and toughness don't always appear?? problem
-	String toughness;
-	String loyalty; // for planeswalkers... am I forgetting anything?
+	String type_line; // displayed to user
+	String oracle_text; // displayed to user
+	String power; // displayed to uer (if creature)
+	String toughness; // displayed to user (if creature)
+	String loyalty; // displayed to user (if planeswalker)
 	ArrayList<String> colors = new ArrayList<String>();
-	String defense; // for battles
+	String defense; // displayed to user (if battle)
 	ArrayList<String> color_identity = new ArrayList<String>();
 	ArrayList<String> keywords = new ArrayList<String>();
 	ArrayList<String> produced_mana = new ArrayList<String>();
@@ -165,27 +156,28 @@ class Card { // 111 data fields per card...
 	PurchaseURIs purchase_uris;
 	
 
-	public String toString(){
+	public String toString(){ // overwriting toString
 		String display = "";
 		display += this.name + "           " + this.mana_cost + "\n";
+		display += "\n";
+		display += "\n";
+		display += "\n";
+		display += "\n";
+		display += "\n";
 		display += "\n";
 		display += this.type_line + "\n";
 		display += "\n";
 		display += this.oracle_text + "\n";
 		if(this.power != null){
-		display += "                  " + this.power + " / " + this.toughness + "\n";
+			display += "                          " + this.power + " / " + this.toughness + "\n";
 		} if(this.loyalty != null){
-		display += "                  " + this.loyalty;
-		} // end if
+			display += "                          " + this.loyalty;
+		} if(this.defense != null){
+			display += "                          " + this.defense;
+		}// end if
 		return display;
 	} // end toString def
 		
-/*		CardTest();
-		CardTest(String name);
-		static void main();
-		String cardSearch(String name);
-		String makeURL(String card);
-*/
 } // end Card def
 
 class ImageURIs{
@@ -250,31 +242,3 @@ class PurchaseURIs{
 	String cardmarket;
 	String cardhoarder;
 } // end PurchaseURIs def
-
-// } // end main class def
-
-// make a class containing top-level field names from JSON
-// must be EXACT matches to JSON field names - choose appropriate data type
-// data members can be protected (default)
-
-/*
-class Response {
-  String operation;
-  String expression;
-  String result;
-
-  // consider overwriting toString to get better output
-  public String toString(){
-    String output = "";
-    output += "Operation:  " + operation + "\n";
-    output += "Expression: " + expression + "\n";
-    output += "Result:     " + result;
-
-    return output;
-  } // end toString
-
-  // you can then add any other class methods you want
-  // for more functionality
-
-} // end class def
-*/

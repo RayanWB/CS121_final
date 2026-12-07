@@ -1,41 +1,32 @@
 # CS121_final
-Gathers data for Magic: the Gathering cards and assembles them into a deck
+
+This program is intended to allow a user to request Magic: the Gathering trading cards by name and then display that card's information.
 
 # UML
 ```mermaid
 classDiagram
 
-public class HasMenu{
+public interface HasMenu{
     + main()
     + menu()
 }
 
-public interface Card{
+public class Card implements HasMenu{
     - String name
-    - int cost
+    - String cost
+    - String types
+    - String power
+    - String toughness
+    - String loyalty
+    + Card()
+    + Card(String name)
+    + String showCard()
+    + String readStringFromURL(String query)
+    + void parseJSON(String jsonString)
 }
 ```
 
 ```
-// import java.util.*
-public interface HasMenu() {
-    public:
-        void main()
-        void menu()
-}
-
-
-public class Card {
-    private:
-        String cardFormatted
-        String name
-        String cost // can convert to int later
-    public:
-        Card()
-        Card(String name)
-        
-}
-
 public Card() {
     set cardFormatted to "-----"
     set name to "-----"
@@ -43,10 +34,41 @@ public Card() {
 }
 
 public Card(String name) {
-    
+    use the scryfall API to retrieve the information in the chosen card's JSON
+    create a CardJSON instance for the card with the chosen name
+    give this Card the CardJSON's value for name
+    ... and cost
+    ... and type
+    ... and oracle text
+    ... and power/toughness
+    ... and loyalty
+    ... and defense
 }
 
-public void scryTest() {
+public String showCard() {
+    a method to overwrite toString()
+    
+    create empty String display
+    add Card's name and mana cost and a line break to display
+    add line breaks
+    add card types
+    add line break
+    add text box
+    if able:
+        add power/toughness
+    if able:
+        add loyalty
+    if able:
+        add defense
+    return display
+}
+
+
+public String readStringFromURL(String query) {}
+
+public void parseJson(String jsonString) {}
+
+public () {
     set up API
     String cardString = ""
     String searchName = "ledger shredder"
