@@ -1,6 +1,6 @@
 # CS121_final
 
-This program is intended to allow a user to request Magic: the Gathering trading cards by name and then display that card's information.
+This program is intended to allow a user to request Magic: the Gathering trading cards by name and then display that card's information. It is very common for players of Magic to look to digital tools to catalog cards in their collection or in decks they've built, and this program aims to fulfill that want.
 
 # UML
 ```mermaid
