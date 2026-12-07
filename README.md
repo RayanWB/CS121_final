@@ -5,12 +5,12 @@ Gathers data for Magic: the Gathering cards and assembles them into a deck
 ```mermaid
 classDiagram
 
-public interface HasMenu {
+public class HasMenu{
     + main()
     + menu()
 }
 
-public class Card {
+public interface Card{
     - String name
     - int cost
 }
