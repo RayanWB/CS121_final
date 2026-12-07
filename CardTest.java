@@ -31,7 +31,10 @@ public class CardTest{
 		String name = "-----";
 		String cost = "0";
 */
-		String searchName = "ledger shredder";
+		Scanner input = new Scanner(System.in);
+		System.out.print("Enter a Magic card name:");
+		String searchInput = input.nextLine();
+		String searchName = searchInput;
 		String query = "https://api.scryfall.com/cards/named?fuzzy=" + searchName + "&format=json";
 		query = query.replace(' ', '+');
 		String result = readStringFromURL(query);
